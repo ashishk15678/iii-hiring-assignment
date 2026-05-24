@@ -63,7 +63,6 @@ inference-worker — Python (VM3)
 │   └── inference-worker/
 │       ├── inference_worker.py  # Qwen3-0.6B handler
 │       └── requirements.txt
-├── systemd/                     # Service unit files (reference)
 ├── config.yaml                  # iii engine config
 └── README.md
 ```
@@ -312,3 +311,4 @@ different architecture:
 ---
 
 *Built for the Alchemyst AI DevOps Internship Assignment — May 2026.*
+https://github.com/Alchemyst-ai/hiring/tree/main/may-2026/devops/quickstart

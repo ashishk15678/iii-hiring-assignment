@@ -1,7 +1,5 @@
-# ─────────────────────────────────────────────────────────────────────────────
 # fck-nat security group
 # Must accept ALL traffic from the private subnet (it's a router).
-# ─────────────────────────────────────────────────────────────────────────────
 resource "aws_security_group" "fck_nat" {
   name        = "${var.project}-fcknat-sg"
   description = "fck-nat instance: pass-through NAT for private subnet"
@@ -27,9 +25,7 @@ resource "aws_security_group" "fck_nat" {
   tags = { Name = "${var.project}-fcknat-sg" }
 }
 
-# ─────────────────────────────────────────────────────────────────────────────
 # VM1 — Engine / API Gateway (public subnet)
-# ─────────────────────────────────────────────────────────────────────────────
 resource "aws_security_group" "engine" {
   name        = "${var.project}-engine-sg"
   description = "iii engine + nginx reverse proxy"
@@ -82,10 +78,8 @@ resource "aws_security_group" "engine" {
   tags = { Name = "${var.project}-engine-sg" }
 }
 
-# ─────────────────────────────────────────────────────────────────────────────
 # VM2 + VM3 — Workers (private subnet)
 # NEVER reachable from the public internet.
-# ─────────────────────────────────────────────────────────────────────────────
 resource "aws_security_group" "workers" {
   name        = "${var.project}-workers-sg"
   description = "Private worker VMs — no public ingress"
